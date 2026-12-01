@@ -1,45 +1,31 @@
-
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: leo-app-deployment
-
 spec:
   replicas: 2
-
   selector:
     matchLabels:
       app: leo-app
-
   template:
     metadata:
       labels:
         app: leo-app
-
     spec:
       containers:
         - name: leo-app
-          image: leo-app:1.0
-          imagePullPolicy: IfNotPresent
-
+          image: ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/leo-app:1.0
           ports:
             - containerPort: 8080
-
 ---
 apiVersion: v1
 kind: Service
-
 metadata:
   name: leo-app-service
-
 spec:
   type: LoadBalancer
-
   selector:
     app: leo-app
-
   ports:
-    - port: 8080
+    - port: 80
       targetPort: 8080
-      nodePort: 30080
